@@ -3,8 +3,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 export function Reveal({
   children,
   className,
@@ -19,30 +17,31 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0.35, y: 14 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.45, delay, ease }}
+      initial={reduce ? false : { opacity: 0, y: 12, filter: 'blur(8px)' }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
+export function SectionLabel({
+  index,
   title,
-  copy,
+  action,
 }: {
-  eyebrow: string;
+  index: string;
   title: string;
-  copy?: string;
+  action?: ReactNode;
 }) {
   return (
-    <Reveal className="max-w-3xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-teal-300">{eyebrow}</p>
-      <h2 className="font-display mt-4 text-4xl leading-tight text-white sm:text-5xl">{title}</h2>
-      {copy && <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg">{copy}</p>}
-    </Reveal>
+    <div className="mb-6 flex items-end justify-between gap-4 border-b border-line pb-3">
+      <p className="font-mono text-[12px] tracking-[0.04em] text-faint">
+        {index} — {title}
+      </p>
+      {action}
+    </div>
   );
 }
