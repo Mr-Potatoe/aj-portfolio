@@ -1,72 +1,76 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, MapPin, Send } from 'lucide-react';
+import { FormEvent, useState } from 'react';
+import { Github, Mail, MapPin, Send } from 'lucide-react';
+import { links, profile } from '@/lib/portfolio';
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get('name') || '').trim();
+    const email = String(form.get('email') || '').trim();
+    const message = String(form.get('message') || '').trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setStatus('Your email app should open with this message.');
   };
 
   return (
-    <section id="contact" className="py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-3xl font-bold text-center mb-4">Get in Touch</h2>
-        <p className="text-center text-slate-600 mb-12 max-w-xl mx-auto">
-          Have a project in mind or want to chat? I’d love to hear from you.
-        </p>
-
-        <div className="grid gap-10 md:grid-cols-2 max-w-4xl mx-auto">
-          <div className="space-y-6">
-            <div className="flex items-start gap-3">
-              <Mail className="h-5 w-5 text-indigo-600 mt-0.5" />
-              <div>
-                <p className="font-medium">Email</p>
-                <a href="mailto:jaymeajarns@gmail.com" className="text-indigo-600 hover:underline">
-                  jaymeajarns@gmail.com
-                </a>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <MapPin className="h-5 w-5 text-indigo-600 mt-0.5" />
-              <div>
-                <p className="font-medium">Location</p>
-                <p className="text-slate-600">Al Nahda, Sharjah, UAE</p>
-              </div>
-            </div>
+    <section id="contact" className="bg-slate-950 py-20 text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal-300">Contact</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let’s talk about a role or a project</h2>
+          <p className="mt-4 max-w-xl text-slate-300">
+            I am available for junior web developer roles and freelance builds. Email is the fastest way to reach me.
+          </p>
+          <div className="mt-8 space-y-4 text-sm text-slate-200">
+            <a href={links.email} className="flex items-center gap-3 hover:text-white">
+              <Mail className="h-4 w-4 text-teal-300" />
+              {profile.email}
+            </a>
+            <p className="flex items-center gap-3">
+              <MapPin className="h-4 w-4 text-teal-300" />
+              {profile.location}
+            </p>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+              <Github className="h-4 w-4 text-teal-300" />
+              github.com/{profile.githubHandle}
+            </a>
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <input
-              type="text"
-              placeholder="Name"
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-            />
-            <textarea
-              placeholder="Message"
-              rows={4}
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition"
-            >
-              <Send className="h-4 w-4" /> {sent ? 'Message Sent!' : 'Send Message'}
-            </button>
-          </form>
         </div>
+
+        <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-6 text-slate-900">
+          <label className="block text-sm font-medium">
+            Name
+            <input name="name" required className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
+          </label>
+          <label className="mt-4 block text-sm font-medium">
+            Email
+            <input name="email" type="email" required className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
+          </label>
+          <label className="mt-4 block text-sm font-medium">
+            Message
+            <textarea name="message" required rows={5} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
+          </label>
+          <button type="submit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+            <Send className="h-4 w-4" />
+            Compose email
+          </button>
+          {status && (
+            <p className="mt-3 text-sm text-slate-600">
+              {status} If it does not open, email{' '}
+              <a className="font-medium text-teal-800 underline" href={links.email}>
+                {profile.email}
+              </a>
+              .
+            </p>
+          )}
+        </form>
       </div>
     </section>
   );

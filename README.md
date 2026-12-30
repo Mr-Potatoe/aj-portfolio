@@ -1,23 +1,24 @@
 # AJ Arns Jayme — Portfolio
 
-Professional, mobile-responsive portfolio website built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+Employer-facing portfolio for AJ Arns Jayme, junior web developer.
 
-## Features
-- Fully mobile-first and responsive
-- Clean, professional design aimed at employers
-- Smooth animations
-- Sticky header with mobile menu
-- Skills, Experience timeline, Projects, Contact form
-- SEO-friendly metadata
+The site presents skills, experience, education, live project demos, and public GitHub repositories.
 
-## Local Development
+## Local development
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Deploy
-Push to GitHub and import the repo into Vercel for one-click deployment.
+Open [http://localhost:3000](http://localhost:3000).
 
----
-Built for AJ Arns Jayme · Junior Web Developer
+## Build
+
+```bash
+npm run build
+```
+
+## Content
+
+Project, skill, and profile copy lives in `lib/portfolio.ts`. Client systems with private source link to their live demos. Public repositories link to GitHub.
