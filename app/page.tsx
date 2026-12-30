@@ -1,4 +1,5 @@
 import About from '@/components/About';
+import Ambient from '@/components/Ambient';
 import Contact from '@/components/Contact';
 import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
@@ -10,9 +11,10 @@ import Skills from '@/components/Skills';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <Ambient />
       <Header />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Hero />
         <About />
         <Skills />

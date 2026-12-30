@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { Github, Mail, MapPin, Send } from 'lucide-react';
+import { Reveal, SectionHeading } from '@/components/Motion';
 import { links, profile } from '@/lib/portfolio';
 
 export default function Contact() {
@@ -20,14 +21,14 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-slate-950 py-20 text-white">
+    <section id="contact" className="scroll-mt-28 py-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal-300">Contact</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let’s talk about a role or a project</h2>
-          <p className="mt-4 max-w-xl text-slate-300">
-            I am available for junior web developer roles and freelance builds. Email is the fastest way to reach me.
-          </p>
+          <SectionHeading
+            eyebrow="Contact"
+            title="Let’s talk about a role or a project"
+            copy="I am available for junior web developer roles and freelance builds. Email is the fastest way to reach me."
+          />
           <div className="mt-8 space-y-4 text-sm text-slate-200">
             <a href={links.email} className="flex items-center gap-3 hover:text-white">
               <Mail className="h-4 w-4 text-teal-300" />
@@ -44,33 +45,35 @@ export default function Contact() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-6 text-slate-900">
-          <label className="block text-sm font-medium">
-            Name
-            <input name="name" required className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
-          </label>
-          <label className="mt-4 block text-sm font-medium">
-            Email
-            <input name="email" type="email" required className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
-          </label>
-          <label className="mt-4 block text-sm font-medium">
-            Message
-            <textarea name="message" required rows={5} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-teal-600" />
-          </label>
-          <button type="submit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
-            <Send className="h-4 w-4" />
-            Compose email
-          </button>
-          {status && (
-            <p className="mt-3 text-sm text-slate-600">
-              {status} If it does not open, email{' '}
-              <a className="font-medium text-teal-800 underline" href={links.email}>
-                {profile.email}
-              </a>
-              .
-            </p>
-          )}
-        </form>
+        <Reveal>
+          <form onSubmit={handleSubmit} className="glass rounded-[2rem] p-6">
+            <label className="block text-sm font-medium text-slate-200">
+              Name
+              <input name="name" required className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300" />
+            </label>
+            <label className="mt-4 block text-sm font-medium text-slate-200">
+              Email
+              <input name="email" type="email" required className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300" />
+            </label>
+            <label className="mt-4 block text-sm font-medium text-slate-200">
+              Message
+              <textarea name="message" required rows={5} className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300" />
+            </label>
+            <button type="submit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-200">
+              <Send className="h-4 w-4" />
+              Compose email
+            </button>
+            {status && (
+              <p className="mt-3 text-sm text-slate-300">
+                {status} If it does not open, email{' '}
+                <a className="font-medium text-teal-200 underline" href={links.email}>
+                  {profile.email}
+                </a>
+                .
+              </p>
+            )}
+          </form>
+        </Reveal>
       </div>
     </section>
   );
