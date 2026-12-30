@@ -8,8 +8,8 @@ export default function Hero() {
       </div>
 
       <h1 className="font-pixel mt-8 text-[34px] leading-none text-ink">{profile.name}</h1>
-      <p className="mt-4 text-[15px] leading-7 text-neutral-700">{profile.summary}</p>
-      <p className="mt-4 text-[15px] leading-7 text-neutral-700">
+      <p className="mt-4 text-[15px] leading-7 text-mute">{profile.summary}</p>
+      <p className="mt-4 text-[15px] leading-7 text-mute">
         {profile.role}. Based in {profile.location}. {profile.availability}.
       </p>
 

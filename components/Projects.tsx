@@ -54,7 +54,7 @@ export default function Projects() {
             key={`${item.side}-${item.project.title}`}
             type="button"
             onClick={() => setActive(item.index)}
-            className={`absolute top-8 w-[72%] rounded-2xl border border-line bg-white p-5 text-left shadow-sm transition ${
+            className={`absolute top-8 w-[72%] rounded-2xl border border-line bg-paper p-5 text-left shadow-sm transition ${
               item.side === 'left' ? 'left-0 -rotate-6' : 'right-0 rotate-6'
             }`}
           >
@@ -64,19 +64,19 @@ export default function Projects() {
           </button>
         ))}
 
-        <article className="relative z-10 mx-auto w-[78%] rounded-2xl border border-line bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.08)]">
+        <article className="relative z-10 mx-auto w-[78%] rounded-2xl border border-line bg-paper p-5 shadow-[0_18px_40px_rgba(0,0,0,0.08)]">
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-faint">{current.category}</p>
           <h3 className="font-pixel mt-3 text-xl text-ink">{current.title}</h3>
-          <p className="mt-3 text-sm leading-6 text-neutral-700">{current.summary}</p>
+          <p className="mt-3 text-sm leading-6 text-mute">{current.summary}</p>
           <p className="mt-3 text-sm leading-6 text-ink">{current.outcome}</p>
           <ProjectLinks project={current} />
         </article>
       </div>
 
-      <article className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-sm md:hidden">
+      <article className="mt-4 rounded-2xl border border-line bg-paper p-5 shadow-sm md:hidden">
         <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-faint">{current.category}</p>
         <h3 className="font-pixel mt-3 text-xl text-ink">{current.title}</h3>
-        <p className="mt-3 text-sm leading-6 text-neutral-700">{current.summary}</p>
+        <p className="mt-3 text-sm leading-6 text-mute">{current.summary}</p>
         <p className="mt-3 text-sm leading-6 text-ink">{current.outcome}</p>
         <ProjectLinks project={current} />
       </article>

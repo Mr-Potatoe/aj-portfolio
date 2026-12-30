@@ -42,7 +42,7 @@ export default function Repos() {
             type="button"
             onClick={() => setFilter(item)}
             className={`rounded-md border px-2.5 py-1 font-mono text-[12px] ${
-              filter === item ? 'border-ink bg-ink text-white' : 'border-line text-mute hover:text-ink'
+              filter === item ? 'border-ink bg-ink text-paper' : 'border-line text-mute hover:text-ink'
             }`}
           >
             {item}
