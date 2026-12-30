@@ -5,3 +5,12 @@
 html {
   scroll-behavior: smooth;
 }
+
+body {
+  background: #ffffff;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #042f2e;
+}
