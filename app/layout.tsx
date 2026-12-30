@@ -26,8 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${sans.variable} ${mono.variable} ${pixel.variable} ${sans.className} bg-white text-ink antialiased`}>
+    <html lang="en" className="scroll-smooth" data-theme="light" suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable} ${pixel.variable} ${sans.className} bg-paper text-ink antialiased`}>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('aj-theme');if(t!=='dark')t='light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`,
+          }}
+        />
         {children}
       </body>
     </html>

@@ -7,10 +7,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#0a0a0a',
-        mute: '#737373',
-        faint: '#6b6b6b',
-        line: '#e9e9e9',
+        ink: 'var(--ink)',
+        mute: 'var(--muted)',
+        faint: 'var(--faint)',
+        line: 'var(--line)',
+        paper: 'var(--paper)',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],

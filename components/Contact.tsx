@@ -34,7 +34,7 @@ export default function Contact() {
     <section id="contact" className="scroll-mt-24 py-10">
       <Reveal>
         <SectionLabel index="07" title="contact" />
-        <p className="text-[15px] leading-7 text-neutral-700">
+        <p className="text-[15px] leading-7 text-mute">
           Available for junior web developer roles and freelance builds. Email is the fastest way to reach me.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -51,7 +51,7 @@ export default function Contact() {
           <input name="name" required placeholder="Name" className="w-full border-b border-line bg-transparent py-2 text-sm outline-none placeholder:text-faint" />
           <input name="email" type="email" required placeholder="Email" className="w-full border-b border-line bg-transparent py-2 text-sm outline-none placeholder:text-faint" />
           <textarea name="message" required rows={4} placeholder="Message" className="w-full border-b border-line bg-transparent py-2 text-sm outline-none placeholder:text-faint" />
-          <button type="submit" className="mt-2 rounded-full bg-ink px-4 py-2 font-mono text-[12px] text-white">
+          <button type="submit" className="mt-2 rounded-full bg-ink px-4 py-2 font-mono text-[12px] text-paper">
             compose email
           </button>
           {status && (

@@ -10,7 +10,7 @@ import Skills from '@/components/Skills';
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="relative min-h-screen bg-paper">
       <div className="corner-dots pointer-events-none absolute left-0 top-0 h-56 w-56" aria-hidden="true" />
       <div className="corner-dots pointer-events-none absolute bottom-0 right-0 h-56 w-56 rotate-180" aria-hidden="true" />
       <Header />

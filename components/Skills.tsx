@@ -10,7 +10,7 @@ export default function Skills() {
         <SectionLabel index="02" title="stack" />
         <div className="flex flex-wrap gap-2">
           {items.map((item) => (
-            <span key={item} className="rounded-md border border-line px-2.5 py-1 font-mono text-[12px] text-neutral-700">
+            <span key={item} className="rounded-md border border-line px-2.5 py-1 font-mono text-[12px] text-mute">
               {item}
             </span>
           ))}

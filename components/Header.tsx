@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import ThemeSwitch from '@/components/ThemeSwitch';
 import { links, profile } from '@/lib/portfolio';
 
 const nav = [
@@ -63,6 +64,7 @@ export default function Header() {
           </nav>
         </div>
         <div className="space-y-3">
+          <ThemeSwitch />
           <p className="font-mono text-[11px] leading-5 text-faint">For work, write to</p>
           <a href={links.email} className="inline-flex items-center gap-2 font-mono text-[12px] text-ink">
             {profile.email}
@@ -70,11 +72,13 @@ export default function Header() {
         </div>
       </aside>
 
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white/90 backdrop-blur-md lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between px-5 py-4">
           <a href="#top" className="font-pixel text-lg text-ink">
             {profile.shortName}
           </a>
+          <div className="flex items-center gap-2">
+            <ThemeSwitch />
           <button
             type="button"
             className="p-1 text-ink"
@@ -84,6 +88,7 @@ export default function Header() {
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          </div>
         </div>
       </header>
 
@@ -93,7 +98,7 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 bg-white px-5 pb-8 pt-20 lg:hidden"
+            className="fixed inset-0 z-30 bg-paper px-5 pb-8 pt-20 lg:hidden"
           >
             <nav className="space-y-4">
               {nav.map((item, index) => (
