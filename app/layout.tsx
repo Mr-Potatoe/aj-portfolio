@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Inter } from 'next/font/google';
+import { Manrope, Syne } from 'next/font/google';
 import { profile } from '@/lib/portfolio';
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = Manrope({ subsets: ['latin'], variable: '--font-sans' });
+const display = Syne({ subsets: ['latin'], variable: '--font-display' });
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.role}`,
@@ -25,7 +26,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-white text-slate-900 antialiased`}>{children}</body>
+      <body className={`${sans.variable} ${display.variable} ${sans.className} bg-[#05070d] text-slate-50 antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }
