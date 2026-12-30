@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Manrope, Syne } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Pixelify_Sans } from 'next/font/google';
 import { profile } from '@/lib/portfolio';
 
-const sans = Manrope({ subsets: ['latin'], variable: '--font-sans' });
-const display = Syne({ subsets: ['latin'], variable: '--font-display' });
+const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
+const pixel = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixel' });
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.role}`,
@@ -26,7 +27,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${sans.variable} ${display.variable} ${sans.className} bg-[#05070d] text-slate-50 antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} ${pixel.variable} ${sans.className} bg-white text-ink antialiased`}>
         {children}
       </body>
     </html>

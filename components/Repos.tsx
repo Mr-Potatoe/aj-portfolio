@@ -1,92 +1,77 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
-import { SectionHeading } from '@/components/Motion';
+import { SectionLabel } from '@/components/Motion';
 import { links, publicRepos } from '@/lib/portfolio';
 
-const filters = ['All', 'Full-stack', 'PHP systems', 'Web & mobile'] as const;
+const filters = ['all', 'full-stack', 'php systems', 'web & mobile'] as const;
+
+const groupFor = {
+  all: 'All',
+  'full-stack': 'Full-stack',
+  'php systems': 'PHP systems',
+  'web & mobile': 'Web & mobile',
+} as const;
 
 export default function Repos() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>('All');
+  const [filter, setFilter] = useState<(typeof filters)[number]>('all');
 
-  const visible = useMemo(
-    () => (filter === 'All' ? publicRepos : publicRepos.filter((repo) => repo.group === filter)),
-    [filter],
-  );
+  const visible = useMemo(() => {
+    const group = groupFor[filter];
+    return group === 'All' ? publicRepos : publicRepos.filter((repo) => repo.group === group);
+  }, [filter]);
 
   return (
-    <section id="repos" className="scroll-mt-28 py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="GitHub"
-            title="Public repositories"
-            copy="These repositories are public, so a reviewer can open the code. GitHub lists 32 public repositories on the profile; the strongest ones for hiring review are below."
-          />
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-teal-200 hover:text-white"
-          >
-            <Github className="h-4 w-4" />
-            github.com/Mr-Potatoe
+    <section id="repos" className="scroll-mt-24 py-10">
+      <SectionLabel
+        index="04"
+        title="repos"
+        action={
+          <a href={links.github} target="_blank" rel="noopener noreferrer" className="font-mono text-[12px] text-faint hover:text-ink">
+            github ↗
           </a>
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-2">
-          {filters.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setFilter(item)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                filter === item
-                  ? 'bg-teal-300 text-slate-950'
-                  : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        <motion.div layout className="mt-8 grid gap-4 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {visible.map((repo) => (
-              <motion.article
-                layout
-                key={repo.name}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.28 }}
-                className="glass glass-hover rounded-3xl p-5"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-white">{repo.name}</h3>
-                  <span className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-slate-300">{repo.language}</span>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-slate-300">{repo.description}</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
-                  <a href={repo.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-teal-200 hover:underline">
-                    Repository
-                    <Github className="h-4 w-4" />
+        }
+      />
+      <p className="text-sm leading-6 text-mute">
+        Public repositories a reviewer can open. GitHub lists 32 public repositories on the profile.
+      </p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {filters.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setFilter(item)}
+            className={`rounded-md border px-2.5 py-1 font-mono text-[12px] ${
+              filter === item ? 'border-ink bg-ink text-white' : 'border-line text-mute hover:text-ink'
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+      <ul className="mt-4">
+        {visible.map((repo) => (
+          <li key={repo.name} className="border-t border-line py-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-[15px] font-medium text-ink">{repo.name}</h3>
+                <p className="mt-1 text-sm leading-6 text-mute">{repo.description}</p>
+                <div className="mt-2 flex flex-wrap gap-3 font-mono text-[12px]">
+                  <a href={repo.href} target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">
+                    repository ↗
                   </a>
                   {repo.liveUrl && (
-                    <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-200 hover:underline">
-                      Live demo
-                      <ExternalLink className="h-4 w-4" />
+                    <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="text-mute hover:text-ink">
+                      live demo ↗
                     </a>
                   )}
                 </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+              </div>
+              <span className="shrink-0 font-mono text-[11px] text-faint">{repo.language}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

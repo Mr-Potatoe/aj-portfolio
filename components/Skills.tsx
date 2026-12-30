@@ -1,37 +1,29 @@
-import { Reveal, SectionHeading } from '@/components/Motion';
+import { Reveal, SectionLabel } from '@/components/Motion';
 import { skillGroups } from '@/lib/portfolio';
 
 export default function Skills() {
-  return (
-    <section id="skills" className="scroll-mt-28 py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Skills"
-          title="What I use to ship software"
-          copy="These skills come from the systems and repositories linked below, including Next.js business apps, PHP management systems, maps, and reporting tools."
-        />
+  const items = skillGroups.flatMap((group) => group.items);
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {skillGroups.map((group, index) => (
-            <Reveal key={group.category} delay={index * 0.06}>
-              <article className="glass glass-hover h-full rounded-3xl p-6">
-                <h3 className="font-display text-2xl text-white">{group.category}</h3>
-                <p className="mt-2 text-sm text-slate-400">{group.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-teal-300/20 bg-teal-300/10 px-3 py-1 text-sm font-medium text-teal-100"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
+  return (
+    <section id="skills" className="scroll-mt-24 py-10">
+      <Reveal>
+        <SectionLabel index="02" title="stack" />
+        <div className="flex flex-wrap gap-2">
+          {items.map((item) => (
+            <span key={item} className="rounded-md border border-line px-2.5 py-1 font-mono text-[12px] text-neutral-700">
+              {item}
+            </span>
           ))}
         </div>
-      </div>
+        <div className="mt-8 space-y-5">
+          {skillGroups.map((group) => (
+            <div key={group.category}>
+              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-faint">{group.category}</p>
+              <p className="mt-1 text-sm leading-6 text-mute">{group.summary}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
