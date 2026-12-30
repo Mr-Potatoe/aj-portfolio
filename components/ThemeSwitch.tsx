@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export type Theme = 'light' | 'dark';
 
@@ -17,8 +18,9 @@ export function applyTheme(theme: Theme) {
   window.localStorage.setItem(STORAGE_KEY, theme);
 }
 
-export default function ThemeSwitch() {
+export default function ThemeSwitch({ scope = 'theme' }: { scope?: string }) {
   const [theme, setTheme] = useState<Theme>('light');
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setTheme(readTheme());
@@ -37,11 +39,18 @@ export default function ThemeSwitch() {
           type="button"
           onClick={() => choose(item)}
           aria-pressed={theme === item}
-          className={`rounded-full px-2.5 py-1 font-mono text-[11px] ${
-            theme === item ? 'bg-ink text-paper' : 'text-mute hover:text-ink'
+          className={`relative rounded-full px-2.5 py-1 font-mono text-[11px] ${
+            theme === item ? 'text-paper' : 'text-mute hover:text-ink'
           }`}
         >
-          {item}
+          {theme === item && (
+            <motion.span
+              layoutId={reduce ? undefined : `${scope}-pill`}
+              className="absolute inset-0 rounded-full bg-ink"
+              transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+            />
+          )}
+          <span className="relative z-10">{item}</span>
         </button>
       ))}
     </div>
